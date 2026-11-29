@@ -68,3 +68,10 @@ Audit & control (reconciliation_runs): Tracks run-level totals and exceptions ac
 
 
 ![Sample Dataset Ledger Visualization](ledger-visualization.png)
+
+Test Conclusion Note — SQL Constraints & Automated Chart Generation
+SQL Schema & Constraint Check (sql.sql): Verified dbo.raw_payment_events constraints (CK_raw_payment_events_amount_nonzero, CK_raw_payment_events_currency_len, and CK_raw_payment_events_currency_upper) along with dbo.journal_entries and dbo.reconciliation_runs.
+
+Sample Dataset & Analytics (analytics-queries.sql): Evaluated sample events evt-1001 through evt-1005 (+$150.00 USD recognized, -$50.00 USD refund, and +$250.00 USD deferred passing; $0.00 USD and $120.00 lowercase usd blocked) and added T-SQL analytics queries.
+
+Automated Chart & README Display: Set up .github/workflows/generate-chart.yml and scripts/generate_ledger_chart.py to generate and commit ledger-visualization.png on main, and embedded it in README.md (commit bc78595) alongside your pipeline diagram and .NET Tests workflow on GitHub. [bss, 11]
