@@ -10,4 +10,4 @@ Financial ledger ingestion and revenue recognition simulation project with SQL s
 ## Project Notes
 - **Files:** `Contracts.txt`, `sql.sql`, `sql.txt`, `test-data.txt`, `LedgerIngestion.Tests.csproj`, `LedgerIngestion.Tests.slnx`, `UnitTest1.cs`
 - **Automated Testing:** `.github/workflows/dotnet-test.yml` runs `dotnet test` on Linux (`ubuntu-latest`) via GitHub Actions.
-![bac-ledger-project architecture visual](project-visual.jpg)
+![bac-ledger-project architecture visual](project-visual.jpg) 
