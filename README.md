@@ -63,3 +63,6 @@ Raw staging (raw_payment_events): Captures incoming event payloads and keys on e
 Accounting postings (journal_entries): Separates deferred revenue (when serviceCompletedAt is null) from recognized revenue (when serviceCompletedAt is populated) and handles negative amountCents refunds cleanly.
 
 Audit & control (reconciliation_runs): Tracks run-level totals and exceptions across ingested events and posted journal entries.
+## Revenue & SQL Ledger Pipeline
+
+![Revenue and SQL Ledger Pipeline](revenue-ledger-pipeline.jpeg)
