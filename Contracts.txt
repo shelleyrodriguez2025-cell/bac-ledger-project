@@ -47,4 +47,3 @@
       "description": "ISO-8601 UTC timestamp when service completed, or null if not yet completed"
     }
   }
-}
