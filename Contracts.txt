@@ -1,7 +1,8 @@
-\ {
+{
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://example.org/contracts/filing-payment-received.v1.json",
   "title": "FilingPaymentReceived",
+  "description": "Event contract for ingested filing payments and refunds; enforce idempotency on eventId and validate signed amountCents before posting to ledger tables.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -17,34 +18,39 @@
     "eventId": {
       "type": "string",
       "minLength": 1,
-      "description": "Unique identifier for idempotent processing"
+      "description": "Unique identifier for idempotent processing; duplicate eventId deliveries should be safely ignored or deduplicated."
     },
     "filingId": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "description": "Identifier for the filing associated with the payment or refund."
     },
     "customerId": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "description": "Identifier for the customer linked to the filing."
     },
     "amountCents": {
       "type": "integer",
-      "description": "Signed payment amount in integer cents (positive for payments, negative for refunds)"
+      "description": "Signed payment amount in integer cents (positive for payments, negative for refunds; zero is disallowed)."
     },
     "currency": {
       "type": "string",
       "pattern": "^[A-Z]{3}$",
-      "description": "ISO 4217 3-letter currency code, e.g. USD"
+      "description": "ISO 4217 3-letter currency code, e.g. USD."
     },
     "filingSubmittedAt": {
       "type": "string",
       "format": "date-time",
-      "description": "ISO-8601 UTC timestamp when filing was submitted"
+      "description": "ISO-8601 UTC timestamp when filing was submitted."
     },
     "serviceCompletedAt": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "format": "date-time",
-      "description": "ISO-8601 UTC timestamp when service completed, or null if not yet completed"
+      "description": "ISO-8601 UTC timestamp when service completed, or null if not yet completed (supports deferred vs. recognized revenue rules)."
     }
   }
 }
