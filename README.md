@@ -33,14 +33,23 @@ serviceCompletedAt    serviceCompletedAt
 flowchart LR
     A[FilingPaymentReceived Event] --> B[Validate & Dedupe eventId]
     B --> C[(raw_payment_events)]
+   
     C --> D{amountCents & serviceCompletedAt}
+
     D -->|amountCents > 0 & completed != null| E[Recognized Revenue]
+
     D -->|amountCents > 0 & completed == null| F[Deferred Revenue]
+
     D -->|amountCents < 0| G[Refund / Reversal]
+
     E --> H[(journal_entries)]
+
     F --> H
+
     G --> H
+
     H --> I[(reconciliation_runs)]
+  
   3. Revenue Classification & SQL Ledger Table Map
 Event Condition (FilingPaymentReceived),Revenue Bucket,SQL Ledger Flow
 amountCents > 0 and serviceCompletedAt != null,Recognized Revenue,raw_payment_events → journal_entries → reconciliation_runs
