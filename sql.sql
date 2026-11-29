@@ -14,6 +14,10 @@ CREATE TABLE dbo.raw_payment_events (
     CONSTRAINT PK_raw_payment_events PRIMARY KEY CLUSTERED (raw_event_id),
     CONSTRAINT UQ_raw_payment_events_event_id UNIQUE (event_id),
     CONSTRAINT CK_raw_payment_events_currency_len CHECK (LEN(LTRIM(RTRIM(currency))) = 3)
+    CONSTRAINT CK_raw_payment_events_amount_nonzero CHECK (amount_cents <> 0),
+    CONSTRAINT CK_raw_payment_events_currency_upper CHECK (
+        currency COLLATE Latin1_General_CS_AS LIKE '[A-Z][A-Z][A-Z]'
+    )
 );
 GO
 
