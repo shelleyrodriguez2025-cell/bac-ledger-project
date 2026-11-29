@@ -65,4 +65,6 @@ Accounting postings (journal_entries): Separates deferred revenue (when serviceC
 Audit & control (reconciliation_runs): Tracks run-level totals and exceptions across ingested events and posted journal entries.
 ## Revenue & SQL Ledger Pipeline
 
-![Revenue and SQL Ledger Pipeline](revenue-ledger-pipeline.jpeg)
+## Revenue & SQL Ledger Pipeline
+
+![Deferred vs Recognized Revenue](<deferred vs recognized revenue.jpeg>)
