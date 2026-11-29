@@ -1,0 +1,50 @@
+\ {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/contracts/filing-payment-received.v1.json",
+  "title": "FilingPaymentReceived",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "eventId",
+    "filingId",
+    "customerId",
+    "amountCents",
+    "currency",
+    "filingSubmittedAt",
+    "serviceCompletedAt"
+  ],
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique identifier for idempotent processing"
+    },
+    "filingId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "customerId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "amountCents": {
+      "type": "integer",
+      "description": "Signed payment amount in integer cents (positive for payments, negative for refunds)"
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$",
+      "description": "ISO 4217 3-letter currency code, e.g. USD"
+    },
+    "filingSubmittedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 UTC timestamp when filing was submitted"
+    },
+    "serviceCompletedAt": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "ISO-8601 UTC timestamp when service completed, or null if not yet completed"
+    }
+  }
+}

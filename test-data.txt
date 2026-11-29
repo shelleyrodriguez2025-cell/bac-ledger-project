@@ -1,0 +1,67 @@
+[
+  {
+    "caseName": "Duplicate eventId matching evt-1001",
+    "expectedOutcome": "ACCEPT_IDEMPOTENT_NOOP",
+    "payload": {
+      "eventId": "evt-1001",
+      "filingId": "fil-5001",
+      "customerId": "cust-901",
+      "amountCents": 12500,
+      "currency": "USD",
+      "filingSubmittedAt": "2026-11-26T14:00:00.000Z",
+      "serviceCompletedAt": "2026-11-26T14:05:00.000Z"
+    }
+  },
+  {
+    "caseName": "Zero dollar filing payment",
+    "expectedOutcome": "ACCEPT_ZERO_AMOUNT",
+    "payload": {
+      "eventId": "evt-1003",
+      "filingId": "fil-5003",
+      "customerId": "cust-903",
+      "amountCents": 0,
+      "currency": "USD",
+      "filingSubmittedAt": "2026-11-26T16:00:00.000Z",
+      "serviceCompletedAt": "2026-11-26T16:10:00.000Z"
+    }
+  },
+  {
+    "caseName": "Negative refund event with null completion date",
+    "expectedOutcome": "ACCEPT_REFUND",
+    "payload": {
+      "eventId": "evt-1004",
+      "filingId": "fil-5001",
+      "customerId": "cust-901",
+      "amountCents": -4500,
+      "currency": "USD",
+      "filingSubmittedAt": "2026-11-26T17:00:00.000Z",
+      "serviceCompletedAt": null
+    }
+  },
+  {
+    "caseName": "Null serviceCompletedAt (deferred revenue candidate)",
+    "expectedOutcome": "ACCEPT_DEFERRED",
+    "payload": {
+      "eventId": "evt-1005",
+      "filingId": "fil-5004",
+      "customerId": "cust-904",
+      "amountCents": 9900,
+      "currency": "USD",
+      "filingSubmittedAt": "2026-11-26T18:00:00.000Z",
+      "serviceCompletedAt": null
+    }
+  },
+  {
+    "caseName": "Invalid currency code (rejected by contract)",
+    "expectedOutcome": "REJECT_VALIDATION",
+    "payload": {
+      "eventId": "evt-1006",
+      "filingId": "fil-5005",
+      "customerId": "cust-905",
+      "amountCents": 7500,
+      "currency": "US",
+      "filingSubmittedAt": "2026-11-26T19:00:00.000Z",
+      "serviceCompletedAt": null
+    }
+  }
+]
